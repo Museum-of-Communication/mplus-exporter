@@ -11,7 +11,11 @@ class AbstractExporter(ABC):
 
     def __init__(self):
         self.s3 = S3Client(
-            "config/s3.yml", os.getenv("s3-access-key"), os.getenv("s3-secret-key")
+            os.getenv("do-region-name"),
+            os.getenv("do-endpoint-url"),
+            os.getenv("do-access-key"),
+            os.getenv("do-secret-key"),
+            os.getenv("do-bucket-name"),
         )
         mplus_auth = (os.getenv("mplus-user"), os.getenv("mplus-pass"))
         self.mplus = MPlusClient("config/mplus.yml", auth=mplus_auth)

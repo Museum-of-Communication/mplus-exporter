@@ -1,3 +1,4 @@
+import os
 from abstract_exporter import AbstractExporter
 from logger import Logger
 from datetime import datetime, time
@@ -13,7 +14,7 @@ class JsonExporter(AbstractExporter):
     def __init__(self):
         super().__init__()
         # set upload folder for s3 client
-        self.s3.set_key_prefix("zetcom-objects")
+        self.s3.set_key_prefix(os.getenv("json-key-prefix"))
 
     def run_export(self):
         """

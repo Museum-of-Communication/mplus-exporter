@@ -6,19 +6,16 @@ import yaml
 class S3Client:
     """Wrapper for boto3"""
 
-    def __init__(self, config_file, access_key, secret_key):
-        with open(config_file, "r") as f:
-            S3_CONFIG = yaml.load(f, Loader=yaml.FullLoader)
-
+    def __init__(self, region_name, endpoint_url, access_key, secret_key, bucket_name):
         session = boto3.session.Session()
         self.client = session.client(
             "s3",
-            region_name=S3_CONFIG["region-name"],
-            endpoint_url=S3_CONFIG["endpoint-url"],
+            region_name=region_name,
+            endpoint_url=endpoint_url,
             aws_access_key_id=access_key,
             aws_secret_access_key=secret_key,
         )
-        self.BUCKET = S3_CONFIG["bucket-name"]
+        self.BUCKET = bucket_name
 
     def set_key_prefix(self, prefix: str):
         self.key_prefix = prefix
